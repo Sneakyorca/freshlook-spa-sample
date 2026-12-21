@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freshlook Day Spa · GRA Ikeja, Lagos</title>
+<meta name="description" content="Freshlook Day Spa in GRA Ikeja, Lagos: facials, skin care, body treatments, men's grooming and makeup classes. Book on WhatsApp.">
+<meta name="theme-color" content="#1E4034">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --shea:#F3EADF;      /* page background */
+  --shea-deep:#E9DCCB; /* alternate band */
+  --paper:#FAF6F0;     /* light surface */
+  --leaf:#1E4034;      /* the one accent */
+  --leaf-ink:#16302A;
+  --cream:#F3EADF;
+  --gold:#B48A4A;
+  --ink:#2A2622;
+  --muted:#675E55;
+  --line:rgba(42,38,34,.16);
+  --display:"Libre Caslon Display",Georgia,"Times New Roman",serif;
+  --body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1160px;
+  --pad:clamp(1.25rem,4vw,2.5rem);
+  --header-h:64px;
+  --r:2px;             /* the only corner radius, apart from the hero arch */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--shea);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(2.3rem,6vw,3.5rem);color:var(--leaf)}
+h3{font-size:1.6rem}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+.lede{font-size:1.125rem;color:var(--muted);max-width:34em}
+.section{padding-block:clamp(4rem,10vw,7rem)}
+.section-head{display:grid;gap:1rem;margin-bottom:clamp(2.25rem,5vw,3.5rem);max-width:40rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Placeholders: one visible style everywhere, so the owner sees what's left to confirm */
+.ph{text-decoration:underline dotted var(--gold);text-decoration-thickness:2px;text-underline-offset:.22em;cursor:help}
+
+/* Buttons: square-cornered, solid or outlined */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.85rem 1.6rem;border-radius:var(--r);font:500 1rem/1 var(--body);letter-spacing:.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--leaf);color:#fff}
+.btn-primary:hover{background:var(--leaf-ink)}
+.btn-ghost{border-color:var(--leaf);color:var(--leaf);background:transparent}
+.btn-ghost:hover{background:var(--leaf);color:#fff}
+.btn-cream{background:var(--cream);color:var(--leaf)}
+.btn-cream:hover{background:#fff}
+
+/* Preview banner */
+.preview{background:var(--ink);color:var(--cream);font-size:.875rem;line-height:1.4}
+.preview .wrap{display:flex;align-items:center;gap:1rem;padding-block:.55rem}
+.preview p{flex:1}
+.preview button{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}
+.preview button:hover{background:rgba(255,255,255,.12)}
+.preview[hidden]{display:none}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(243,234,223,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-header.scrolled{border-bottom-color:var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--leaf)}
+.brand-mark{width:24px;height:30px;flex:none}
+.brand-name{font-family:var(--display);font-size:1.5rem;line-height:1}
+.nav-toggle{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--leaf);cursor:pointer}
+.nav-toggle svg{width:22px;height:22px}
+.nav-toggle .i-close{display:none}
+.nav-open .nav-toggle .i-open{display:none}
+.nav-open .nav-toggle .i-close{display:block}
+.site-nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 100px);overflow:auto;background:var(--shea);border-bottom:1px solid var(--line);padding:.5rem var(--pad) 1.5rem;display:none}
+.nav-open .site-nav{display:block}
+.site-nav ul{list-style:none;margin:0;padding:0}
+.site-nav li a{display:block;padding:.85rem 0;font-family:var(--display);font-size:1.6rem;color:var(--leaf);text-decoration:none;border-bottom:1px solid var(--line)}
+.site-nav .btn{margin-top:1.25rem;width:100%}
+
+/* Hero */
+.hero{padding-block:clamp(2rem,6vw,4.5rem) clamp(3.5rem,8vw,6rem)}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+.hero-name{font-family:var(--display);color:var(--leaf);font-size:clamp(3.6rem,16vw,7.6rem);line-height:.92;letter-spacing:-.015em}
+.hero-name span{display:block}
+.hero-name .small{font-family:var(--body);font-size:max(.17em,1rem);letter-spacing:.04em;color:var(--muted);margin-top:1.4em;line-height:1.3}
+.hero-tagline{font-family:var(--display);font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.35;color:var(--ink);margin-top:1.25rem;max-width:22em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero-actions .btn{flex:1 1 200px}
+.hero-note{margin-top:1.5rem;font-size:.95rem;color:var(--muted)}
+.hero-figure{margin:0;justify-self:center;width:100%;max-width:440px}
+.hero-figure .arch{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--shea-deep)}
+.hero-figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+/* About */
+.about{background:var(--paper);border-block:1px solid var(--line)}
+.about .wrap{display:grid;gap:1.5rem}
+.about-text{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.35;max-width:30em}
+.about-facts{margin-top:1.5rem;color:var(--muted)}
+
+/* Treatments: open grid, no boxes */
+.treat-list{display:grid;gap:2.75rem 2rem;list-style:none;margin:0;padding:0}
+.treat{display:flex;flex-direction:column}
+.treat .price{margin-top:auto}
+.treat p:not(.price){margin-bottom:1rem}
+.treat img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--shea-deep)}
+.treat h3{margin-top:1.25rem}
+.treat p{color:var(--muted);margin-top:.5rem;font-size:1rem}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--line);font-weight:500;color:var(--leaf)}
+.price small{font-weight:400;color:var(--muted);font-size:.9rem}
+
+/* Packages: columns split by rules, the middle one set in green */
+.packages{background:var(--shea-deep)}
+.pkg-list{display:grid;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pkg{display:flex;flex-direction:column;padding:2rem 0;border-bottom:1px solid var(--line)}
+.pkg img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pkg h3{margin-top:1.5rem}
+.pkg-time{font-size:.95rem;color:var(--muted);margin-top:.35rem}
+.pkg ul{margin:1rem 0 0;padding:0;list-style:none}
+.pkg ul li{padding:.35rem 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.pkg ul li:last-child{border-bottom:0}
+.pkg .price{margin-top:auto;padding-top:1.25rem;border-top:0;font-size:1.15rem}
+.pkg-featured{background:var(--leaf);color:var(--cream);padding-inline:1.5rem;border-bottom:0}
+.pkg-featured h3,.pkg-featured .price{color:#fff}
+.pkg-featured .pkg-time{color:rgba(243,234,223,.75)}
+.pkg-featured ul li{border-bottom-color:rgba(243,234,223,.18)}
+.pkg-note{margin-top:1.5rem;font-size:.95rem;color:var(--muted)}
+
+/* Makeup classes */
+.classes{background:var(--paper)}
+.classes-grid{display:grid;gap:2.5rem;align-items:start}
+.classes-figure{margin:0}
+.classes-figure img{width:100%;aspect-ratio:1/1.1;object-fit:cover}
+.class-types{display:grid;margin:2rem 0;border-top:1px solid var(--line)}
+.class-type{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.class-type p{color:var(--muted);font-size:1rem;margin-top:.4rem}
+.class-type .meta{color:var(--leaf);font-weight:500}
+.dates-title{font-family:var(--display);font-size:1.35rem;color:var(--leaf);margin-bottom:.5rem}
+.dates{margin:0 0 2rem;padding:0;list-style:none}
+.dates li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+.dates li span:last-child{color:var(--muted)}
+
+/* Booking: a deep green band with underline fields */
+.booking{background:var(--leaf);color:var(--cream)}
+.booking .wrap{display:grid;gap:2.5rem}
+.booking h2{color:#fff}
+.booking-aside{display:grid;gap:1.1rem;align-content:start}
+.booking-aside p{color:rgba(243,234,223,.82);max-width:26em}
+.booking-aside .small{font-size:.95rem;color:rgba(243,234,223,.62)}
+.form{display:grid;gap:1.75rem 2rem}
+.field{display:grid;gap:.15rem;align-content:start}
+.field label{font-size:.9rem;letter-spacing:.02em;color:rgba(243,234,223,.75)}
+.field .opt{color:rgba(243,234,223,.5)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1.1rem;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(243,234,223,.45);border-radius:0;padding:.55rem 0;min-height:48px;color-scheme:dark;transition:border-color .15s}
+.field textarea{min-height:90px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(243,234,223,.4)}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F3EADF' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .25rem center;padding-right:2rem}
+.field select option,.field select optgroup{color:var(--ink);background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--gold);margin-bottom:-1px}
+.field[data-invalid] input,.field[data-invalid] select{border-bottom-color:#F2A994}
+.err{color:#F2A994;font-size:.875rem;display:none;margin-top:.3rem}
+.field[data-invalid] .err{display:block}
+.form-foot{display:grid;gap:.85rem;justify-items:start}
+.form-foot .btn{width:100%}
+.form-note{font-size:.875rem;color:rgba(243,234,223,.6)}
+
+/* Visit */
+.visit-grid{display:grid;gap:2rem}
+.hours{width:100%;border-collapse:collapse;margin-top:.5rem}
+.hours th,.hours td{text-align:left;padding:.7rem 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours td{text-align:right;color:var(--muted)}
+.confirm{font-family:var(--body);font-size:.9rem;font-style:italic;color:var(--muted);margin-left:.4rem}
+.visit-info{display:grid;gap:1.75rem;align-content:start}
+.visit-info h3{font-size:1.4rem;color:var(--leaf);margin-bottom:.4rem}
+.visit-info address{font-style:normal;color:var(--muted)}
+.map{min-height:320px;background:var(--shea-deep);border:1px solid var(--line)}
+.map iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
+.map-link{display:inline-block;margin-top:.9rem;font-size:.95rem;color:var(--leaf);text-underline-offset:4px}
+
+/* Footer */
+.site-footer{background:var(--ink);color:rgba(243,234,223,.78);padding-block:3rem 6.5rem;font-size:.95rem}
+.site-footer .wrap{display:grid;gap:1.75rem}
+.foot-brand{font-family:var(--display);font-size:1.8rem;color:var(--cream)}
+.socials{display:flex;gap:.25rem;list-style:none;margin:0 0 0 -10px;padding:0}
+.socials a{display:grid;place-items:center;width:44px;height:44px;color:var(--cream);opacity:.85}
+.socials a:hover{opacity:1;color:#fff}
+.socials svg{width:21px;height:21px}
+.foot-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding-top:1.5rem;border-top:1px solid rgba(243,234,223,.15);font-size:.875rem}
+.credit{color:rgba(243,234,223,.55)}
+
+/* Floating WhatsApp (phones) */
+.wa-float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);transition:transform .2s,opacity .2s}
+.wa-float svg{width:30px;height:30px}
+.wa-float.hide{opacity:0;transform:scale(.8);pointer-events:none}
+
+/* One orchestrated moment: the hero arrives */
+@media (prefers-reduced-motion:no-preference){
+  .hero-name span,.hero-tagline,.hero-actions,.hero-note{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-name span:nth-child(2){animation-delay:.08s}
+  .hero-name .small{animation-delay:.16s}
+  .hero-tagline{animation-delay:.24s}
+  .hero-actions{animation-delay:.34s}
+  .hero-note{animation-delay:.42s}
+  .hero-figure .arch{animation:open 1.4s cubic-bezier(.2,.7,.2,1) .1s both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- Larger screens ---------- */
+@media (min-width:600px){
+  .treat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field-wide,.form-foot{grid-column:1/-1}
+  .form-foot{grid-template-columns:auto 1fr;align-items:center;gap:1.5rem}
+  .form-foot .btn{width:auto}
+  .hero-actions .btn{flex:0 0 auto}
+}
+@media (min-width:900px){
+  :root{--header-h:76px}
+  .nav-toggle{display:none}
+  .site-nav{position:static;display:flex;align-items:center;gap:2rem;background:none;border:0;padding:0;max-height:none;overflow:visible}
+  .site-nav ul{display:flex;gap:1.75rem}
+  .site-nav li a{font-family:var(--body);font-size:1rem;padding:.4rem 0;border:0;color:var(--ink)}
+  .site-nav li a:hover{color:var(--leaf);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+  .site-nav .btn{margin:0;width:auto;min-height:44px;padding:.7rem 1.25rem}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;gap:4rem}
+  .hero-figure{justify-self:end}
+  .about .wrap{grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+  .pkg-list{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+  .pkg{padding:1.5rem 1.75rem 2rem;border-bottom:0;border-left:1px solid var(--line)}
+  .pkg:first-child{border-left:0;padding-left:0}
+  .pkg:last-child{padding-right:0}
+  .pkg-featured{border-left:0;padding-inline:1.75rem}
+  .classes-grid{grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:center}
+  .class-types{grid-template-columns:1fr 1fr;column-gap:2rem}
+  .booking .wrap{grid-template-columns:1.3fr .7fr;gap:5rem}
+  .booking .form{order:-1}
+  .visit-grid{grid-template-columns:1.2fr .8fr;gap:3.5rem}
+  .visit-map{order:-1}
+  .map,.map iframe{min-height:440px}
+  .site-footer{padding-bottom:3rem}
+  .site-footer .wrap{grid-template-columns:1fr auto;align-items:center}
+  .foot-meta{grid-column:1/-1}
+  .wa-float{display:none}
+}
+@media (min-width:1100px){
+  .treat-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div class="preview" id="preview" role="region" aria-label="Preview notice">
+  <div class="wrap">
+    <p>Sample website preview. Photos are stock images; prices and contact details are placeholders.</p>
+    <button type="button" id="preview-close" aria-label="Dismiss preview notice">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Freshlook Day Spa, back to top">
+      <svg class="brand-mark" viewBox="0 0 26 32" aria-hidden="true"><path d="M2 31V13a11 11 0 0 1 22 0v18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 27c-4-3-5-7-3-11 2 2 3 2 3 2s1 0 3-2c2 4 1 8-3 11z" fill="#B48A4A"/></svg>
+      <span class="brand-name">Freshlook</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#classes">Makeup classes</a></li>
+        <li><a href="#visit">Visit us</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#book">Book a treatment</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 class="hero-name" id="hero-title"><span>Freshlook</span><span>Day Spa</span><span class="small">GRA Ikeja, Lagos</span></h1>
+        <p class="hero-tagline">Step out of Lagos traffic and into an unhurried hour that's just for you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">Book a treatment</a>
+          <a class="btn btn-ghost" href="#" data-wa="Hello Freshlook Day Spa, I'd like to ask about your treatments." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp
+          </a>
+        </div>
+        <p class="hero-note">For women and men. <span class="ph" title="Placeholder: confirm opening days">Open [days to confirm]</span>.</p>
+      </div>
+      <figure class="hero-figure">
+        <div class="arch">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=880&h=1100&q=75"
+               srcset="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=480&h=600&q=75 480w,
+                       https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=880&h=1100&q=75 880w"
+               sizes="(min-width:900px) 440px, 90vw"
+               width="880" height="1100" fetchpriority="high"
+               alt="A Black woman with short natural hair and glowing skin, wearing a white collar over an Ankara-print top, looking calmly at the camera against a deep red wall.">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. About -->
+  <section class="about section" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">A quiet hour in GRA</h2>
+      <div>
+        <p class="about-text">Freshlook is a day spa in GRA Ikeja for women and men who want to look after their skin and their nerves. Come in for a facial, a massage or a sharp grooming session, and leave feeling rested and looking fresh.</p>
+        <p class="about-facts">Women and men welcome, by appointment. The easiest way to book is on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Treatments -->
+  <section class="section" id="treatments" aria-labelledby="treat-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="treat-title">Treatments</h2>
+        <p class="lede">Every treatment starts with a short chat about your skin and what you'd like to feel at the end of it.</p>
+      </div>
+      <ul class="treat-list">
+        <li class="treat">
+          <img loading="lazy" width="600" height="750" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&h=750&q=75" alt="A therapist brushing a clay mask onto a relaxed client's face, her hair wrapped in a white towel.">
+          <h3>Facials</h3>
+          <p>Deep cleanse, gentle exfoliation and a mask chosen for your skin, finished with a calming face massage.</p>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span> <small><span class="ph" title="Placeholder duration">[60 min]</span></small></p>
+        </li>
+        <li class="treat">
+          <img loading="lazy" width="600" height="750" src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&h=750&q=75" alt="A young Black woman with full natural curls and dewy skin, with soft steam drifting in front of her against a pink background.">
+          <h3>Skin care</h3>
+          <p>Targeted treatments for dark spots, breakouts and uneven tone, with simple home-care advice you can keep up.</p>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span> <small><span class="ph" title="Placeholder duration">[45 min]</span></small></p>
+        </li>
+        <li class="treat">
+          <img loading="lazy" width="600" height="750" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=600&h=750&q=75" alt="A therapist's hands placing smooth warm black stones along a client's back, with white orchids on the massage bed.">
+          <h3>Body treatments</h3>
+          <p>Massages, hot-stone sessions and body scrubs that loosen tight shoulders and leave skin soft.</p>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span> <small><span class="ph" title="Placeholder duration">[60 min]</span></small></p>
+        </li>
+        <li class="treat">
+          <img loading="lazy" width="600" height="750" src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=600&h=750&q=75" alt="A Black barber in black gloves carefully styling a young Black man's curly hair in a grooming studio.">
+          <h3>Men's grooming</h3>
+          <p>Facials made for men's skin, beard care and a clean, sharp finish, in a relaxed setting.</p>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span> <small><span class="ph" title="Placeholder duration">[45 min]</span></small></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Packages -->
+  <section class="packages section" id="packages" aria-labelledby="pkg-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pkg-title">Packages</h2>
+        <p class="lede">A few favourites put together, for when one treatment isn't quite enough.</p>
+      </div>
+      <ul class="pkg-list">
+        <li class="pkg">
+          <img loading="lazy" width="640" height="400" src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&w=640&h=400&q=75" alt="A rolled white towel, a bar of natural soap on a ceramic dish, a wooden body brush and a bowl of bath salts on a pale surface.">
+          <h3>Quick refresh</h3>
+          <p class="pkg-time"><span class="ph" title="Placeholder duration">About [90 minutes]</span></p>
+          <ul><li>Express facial</li><li>Back and shoulder massage</li><li>Chilled drink on arrival</li></ul>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span></p>
+        </li>
+        <li class="pkg pkg-featured">
+          <img loading="lazy" width="640" height="400" src="https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=640&h=400&q=75" alt="Black-and-white photo of a Black woman resting with her eyes closed on a massage table while a therapist works on her shoulders.">
+          <h3>Half-day escape</h3>
+          <p class="pkg-time"><span class="ph" title="Placeholder duration">About [4 hours]</span></p>
+          <ul><li>Full-body massage</li><li>Signature facial</li><li>Body scrub</li><li>Light lunch</li></ul>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span></p>
+        </li>
+        <li class="pkg">
+          <img loading="lazy" width="640" height="400" src="https://images.unsplash.com/photo-1556760544-74068565f05c?auto=format&fit=crop&w=640&h=400&q=75" alt="A woman's hands rubbing oil into her arm beside small bottles of massage oil, a lit candle and purple flowers on a wooden table.">
+          <h3>Couples or bridal</h3>
+          <p class="pkg-time"><span class="ph" title="Placeholder duration">About [3 hours], for two</span></p>
+          <ul><li>Side-by-side massages</li><li>Facials for two</li><li>Bridal makeup trial on request</li></ul>
+          <p class="price"><span>From <span class="ph" title="Placeholder price">₦X</span></span></p>
+        </li>
+      </ul>
+      <p class="pkg-note">Package contents and prices are samples for this preview.</p>
+    </div>
+  </section>
+
+  <!-- 5. Makeup classes -->
+  <section class="classes section" id="classes" aria-labelledby="classes-title">
+    <div class="wrap classes-grid">
+      <figure class="classes-figure">
+        <img loading="lazy" width="700" height="770" src="https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=700&h=770&q=75" alt="A hand with red nails holding a makeup brush over an open palette of warm eyeshadow shades.">
+      </figure>
+      <div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 id="classes-title">Makeup classes</h2>
+          <p class="lede">Small, hands-on classes where you practise on your own face with your own kit, and leave knowing what works for your skin tone.</p>
+        </div>
+        <div class="class-types">
+          <div class="class-type">
+            <h3>Beginner</h3>
+            <p>Skin prep, base, brows and a soft everyday look. No experience needed.</p>
+            <p class="meta"><span class="ph" title="Placeholder">[1 day], from ₦X</span></p>
+          </div>
+          <div class="class-type">
+            <h3>Pro</h3>
+            <p>Bridal and event looks, working on clients and building a kit, for aspiring artists.</p>
+            <p class="meta"><span class="ph" title="Placeholder">[Duration], from ₦X</span></p>
+          </div>
+        </div>
+        <p class="dates-title">Next classes</p>
+        <ul class="dates">
+          <li><span>Beginner</span><span class="ph" title="Placeholder date">[Date to confirm]</span></li>
+          <li><span>Pro</span><span class="ph" title="Placeholder date">[Date to confirm]</span></li>
+          <li><span>Beginner</span><span class="ph" title="Placeholder date">[Date to confirm]</span></li>
+        </ul>
+        <a class="btn btn-primary" href="#" data-wa="Hello Freshlook Day Spa, I'd like to join the next makeup class. Please send me the dates and price." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Join the next class
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Booking -->
+  <section class="booking section" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="booking-aside">
+        <h2 id="book-title">Book a treatment</h2>
+        <p>Tell us what you'd like and when. Your details open in WhatsApp, ready to send, and we'll reply to confirm your appointment.</p>
+        <p class="small">Nothing is sent until you press send in WhatsApp.</p>
+      </div>
+      <form class="form" id="booking-form" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <span class="err" id="f-name-err">Enter your name so we know who's coming.</span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="080 0000 0000" required>
+          <span class="err" id="f-phone-err">Enter a phone number we can reach you on.</span>
+        </div>
+        <div class="field field-wide">
+          <label for="f-treatment">Treatment</label>
+          <select id="f-treatment" name="treatment" required>
+            <option value="">Choose a treatment</option>
+            <optgroup label="Treatments">
+              <option>Facial</option>
+              <option>Skin care</option>
+              <option>Body treatment</option>
+              <option>Men's grooming</option>
+            </optgroup>
+            <optgroup label="Packages">
+              <option>Quick refresh package</option>
+              <option>Half-day escape package</option>
+              <option>Couples or bridal package</option>
+            </optgroup>
+            <optgroup label="Classes">
+              <option>Makeup class (beginner)</option>
+              <option>Makeup class (pro)</option>
+            </optgroup>
+            <option>Not sure yet, please advise</option>
+          </select>
+          <span class="err" id="f-treatment-err">Choose a treatment, or "Not sure yet".</span>
+        </div>
+        <div class="field">
+          <label for="f-date">Preferred date</label>
+          <input id="f-date" name="date" type="date" required>
+          <span class="err" id="f-date-err">Choose a date from today onwards.</span>
+        </div>
+        <div class="field">
+          <label for="f-time">Preferred time</label>
+          <select id="f-time" name="time" required>
+            <option value="">Choose a time</option>
+            <option>Morning (9am to 12pm)</option>
+            <option>Afternoon (12pm to 3pm)</option>
+            <option>Late afternoon (3pm to 6pm)</option>
+            <option>Any time</option>
+          </select>
+          <span class="err" id="f-time-err">Choose a time of day.</span>
+        </div>
+        <div class="field field-wide">
+          <label for="f-notes">Notes <span class="opt">(optional)</span></label>
+          <textarea id="f-notes" name="notes" placeholder="Skin concerns, allergies, or if you're booking for two"></textarea>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-cream" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send booking on WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. Visit us -->
+  <section class="visit section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div class="visit-info">
+        <h2 id="visit-title">Visit us</h2>
+        <div>
+          <h3>Where</h3>
+          <address><span class="ph" title="Placeholder: exact street address">[Street address]</span><br>GRA Ikeja, Lagos</address>
+        </div>
+        <div>
+          <h3>Opening hours <span class="confirm">to confirm</span></h3>
+          <table class="hours">
+            <caption class="sr-only">Opening hours, to be confirmed</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td><span class="ph" title="Placeholder hours">[9am to 7pm]</span></td></tr>
+              <tr><th scope="row">Saturday</th><td><span class="ph" title="Placeholder hours">[9am to 6pm]</span></td></tr>
+              <tr><th scope="row">Sunday</th><td><span class="ph" title="Placeholder hours">[By appointment]</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="btn btn-ghost" href="#" data-wa="Hello Freshlook Day Spa, could you send me directions to the spa?" target="_blank" rel="noopener" style="justify-self:start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask for directions
+        </a>
+      </div>
+      <div class="visit-map">
+        <div class="map">
+          <iframe title="Map of GRA Ikeja, Lagos" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=GRA%20Ikeja%2C%20Lagos%2C%20Nigeria&z=15&output=embed"></iframe>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=GRA%20Ikeja%2C%20Lagos" target="_blank" rel="noopener">Open GRA Ikeja in Google Maps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 8. Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-brand">Freshlook Day Spa</p>
+      <p>GRA Ikeja, Lagos</p>
+    </div>
+    <ul class="socials" aria-label="Social media (placeholder links)">
+      <li><a href="#" aria-label="Instagram (placeholder link)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="#" aria-label="Facebook (placeholder link)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a></li>
+      <li><a href="#" aria-label="TikTok (placeholder link)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.6 3.9 3.8v3a7 7 0 0 1-3.8-1.2v6.1A5.7 5.7 0 1 1 11 9v3.1a2.7 2.7 0 1 0 2.7 2.7V3h2.9z"/></svg></a></li>
+      <li><a href="#" data-wa="Hello Freshlook Day Spa!" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+    </ul>
+    <div class="foot-meta">
+      <span>© 2026 Freshlook Day Spa</span>
+      <span class="credit">Sample design by Abdulmaleek</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-wa="Hello Freshlook Day Spa, I'd like to book a treatment." target="_blank" rel="noopener" aria-label="Chat with Freshlook Day Spa on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<!-- Shared WhatsApp icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<script>
+/* ===== Change this ONE number to the spa's real WhatsApp number (country code, no + or spaces) ===== */
+const WHATSAPP_NUMBER = "234XXXXXXXXXX";
+
+(function () {
+  const waLink = (text) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+
+  // Every WhatsApp link on the page is built from the one number above.
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(a.dataset.wa); });
+
+  // Preview banner: dismiss and remember.
+  const banner = document.getElementById("preview");
+  try { if (localStorage.getItem("fl-preview-dismissed") === "1") banner.hidden = true; } catch (e) {}
+  document.getElementById("preview-close").addEventListener("click", () => {
+    banner.hidden = true;
+    try { localStorage.setItem("fl-preview-dismissed", "1"); } catch (e) {}
+  });
+
+  // Header: border on scroll, mobile menu.
+  const header = document.querySelector(".site-header");
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("site-nav");
+  function setMenu(open) {
+    header.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.querySelector(".sr-only").textContent = open ? "Close menu" : "Menu";
+  }
+  toggle.addEventListener("click", () => setMenu(!header.classList.contains("nav-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && header.classList.contains("nav-open")) { setMenu(false); toggle.focus(); } });
+  window.addEventListener("resize", () => { if (window.innerWidth >= 900) setMenu(false); });
+  window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 8), { passive: true });
+
+  // Floating WhatsApp button steps aside while the booking form or footer is on screen.
+  const fab = document.querySelector(".wa-float");
+  if ("IntersectionObserver" in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
+      fab.classList.toggle("hide", seen.size > 0);
+    }, { threshold: 0.15 });
+    io.observe(document.getElementById("booking-form"));
+    io.observe(document.querySelector(".site-footer"));
+  }
+
+  // Booking form -> WhatsApp with details pre-filled.
+  const form = document.getElementById("booking-form");
+  const dateInput = document.getElementById("f-date");
+  const today = new Date();
+  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  dateInput.min = iso(today);
+
+  function check(id, ok) {
+    const input = document.getElementById(id);
+    const field = input.closest(".field");
+    if (ok) { field.removeAttribute("data-invalid"); input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
+    else { field.setAttribute("data-invalid", ""); input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", id + "-err"); }
+    return ok;
+  }
+  function validate() {
+    const v = (id) => document.getElementById(id).value.trim();
+    const results = [
+      ["f-name", v("f-name").length > 1],
+      ["f-phone", v("f-phone").replace(/\D/g, "").length >= 7],
+      ["f-treatment", v("f-treatment") !== ""],
+      ["f-date", v("f-date") !== "" && v("f-date") >= dateInput.min],
+      ["f-time", v("f-time") !== ""],
+    ].map(([id, ok]) => [id, check(id, ok)]);
+    const firstBad = results.find(([, ok]) => !ok);
+    if (firstBad) document.getElementById(firstBad[0]).focus();
+    return !firstBad;
+  }
+  form.addEventListener("input", (e) => { const f = e.target.closest(".field"); if (f && f.hasAttribute("data-invalid")) validate(); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    const d = new FormData(form);
+    const pretty = new Date(d.get("date") + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const lines = [
+      "Hello Freshlook Day Spa, I'd like to book a treatment.",
+      "",
+      "Name: " + d.get("name").trim(),
+      "Phone: " + d.get("phone").trim(),
+      "Treatment: " + d.get("treatment"),
+      "Preferred date: " + pretty,
+      "Preferred time: " + d.get("time"),
+    ];
+    const notes = d.get("notes").trim();
+    if (notes) lines.push("Notes: " + notes);
+    const url = waLink(lines.join("\n"));
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null; else location.href = url; // pop-up blocked: open WhatsApp in this tab
+  });
+})();
+</script>
+</body>
+</html>
